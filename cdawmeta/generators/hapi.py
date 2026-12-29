@@ -239,6 +239,9 @@ def _variables2parameters(depend_0_name, depend_0_variables, all_variables, dsid
 
   if print_info:
     logger.info(f"    {depend_0_name} (variable associated with HAPI Time parameter)")
+    if DEPEND_0_DataType == 'CDF_EPOCH16':
+      logger.warning(f"    {dsid}/{depend_0_name}: HAPI Time is limited to nanoseconds. "
+                     "Any finer CDF_EPOCH16 picosecond precision will be truncated.")
 
   x_description = _description(dsid, depend_0_name, all_variables[depend_0_name],
                                x=None, print_info=print_info)
@@ -901,10 +904,8 @@ def _cdftimelen(cdf_type):
   # CDF_TIME_EPOCH8 is not handled, but no CDF Masters have it.
   if cdf_type == 'CDF_EPOCH':
     return len('0000-01-01:00:00:00.000Z')
-  if cdf_type == 'CDF_TIME_TT2000':
+  if cdf_type in ['CDF_TIME_TT2000', 'CDF_EPOCH16']:
     return len('0000-01-01:00:00:00.000000000Z')
-  if cdf_type == 'CDF_EPOCH16':
-    return len('0000-01-01:00:00:00.000000000000Z')
 
   return None
 
